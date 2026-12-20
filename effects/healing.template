@@ -1,7 +1,7 @@
 
 [effect_yellowHealing]
 priority:veryhigh
-image:ROOT:shared/shockwave_large.png
+image:ROOT:data/images/shockwave_large.png
 life: 30
 fadeOut: true
 attachedToUnit: true
@@ -112,7 +112,7 @@ ySpeedRelativeRandom: 2
 hSpeed: 0.2
 dirSpeedRandom: 1
 fadeInTime: 10
-image: ROOT:shared/nanoSparks.png
+image: ROOT:data/images/nanoSparks.png
 scaleFrom: 0.5
 scaleTo: 0.4
 color: #FFFFFF
@@ -141,7 +141,7 @@ alpha: 0.5
 
 [effect_powerAura]
 priority:high
-image: ROOT:shared/aura.png
+image: ROOT:data/images/aura.png
 life: 380
 fadeOut: true
 attachedToUnit: true
@@ -159,7 +159,7 @@ liveAfterAttachedDies: false
 
 [effect_powerAura2]
 priority:low
-image: ROOT:shared/aura.png
+image: ROOT:data/images/aura.png
 life: 380
 fadeOut: true
 attachedToUnit: true

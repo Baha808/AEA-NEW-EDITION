@@ -571,3 +571,45 @@ displayTextPostfix: )
 #iconImage: NONE
 
 
+#=====================================================================
+# BGC Gateway RECALL - receiver (every unit in the mod has this)
+# The recall beacon (BGC_recallBeacon) sends 'bgcRecall'; its
+# customTarget1 is the Gateway to teleport to.
+#=====================================================================
+[hiddenAction_bgcRecallReceive]
+autoTriggerOnEvent: newMessage(withTag='bgcRecall')
+requireConditional: if eventSource.customTarget1 != nullUnit and eventSource.customTarget1.hp > 0 and self.priceCredits > 0 and self.maxMoveSpeed > 0 and not self.hasParent
+spawnEffects: CUSTOM:bgcRecallOut
+temporarilyAddTags: bgcRecalled
+clearAllWaypoints: true
+teleportTo: createMarker(x=eventSource.customTarget1.x + select(rnd(0,1) < 0.5, -1, 1)*rnd(85,140), y=eventSource.customTarget1.y + rnd(-120,120))
+
+[hiddenAction_bgcRecallArrive]
+autoTriggerOnEvent: teleported
+requireConditional: if self.tags(includes='bgcRecalled')
+temporarilyRemoveTags: bgcRecalled
+spawnEffects: CUSTOM:bgcRecallIn
+
+[effect_bgcRecallOut]
+priority: high
+image: SHARED:light_50.png
+life: 30
+fadeOut: true
+color: #3FA9FF
+scaleFrom: 0.4
+scaleTo: 2.2
+alpha: 0.9
+drawUnderUnits: false
+
+[effect_bgcRecallIn]
+priority: high
+image: ROOT:shared/shockwave.png
+life: 30
+fadeOut: true
+color: #9AD8FF
+scaleFrom: 2
+scaleTo: 0.3
+alpha: 0.9
+alwayStartDirAtZero: true
+drawUnderUnits: true
+

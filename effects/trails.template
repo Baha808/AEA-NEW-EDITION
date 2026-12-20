@@ -183,8 +183,8 @@ atmospheric: true
 delayedStartTimer: 10
 drawUnderUnits: true
 alpha: 0.9
-image:ROOT:shared/dust_cloud.png
-imageShadow:ROOT:shared/dust_cloud.png
+image:ROOT:_EKE_/Experimentals/Fatboy/dust_cloud2.png
+imageShadow:ROOT:_EKE_/Experimentals/Fatboy/dust_cloud2.png
 scaleFrom: 2
 scaleTo: 3.5
 color: #FFFFFF

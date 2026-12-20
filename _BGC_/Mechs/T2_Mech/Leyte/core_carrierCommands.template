@@ -346,7 +346,7 @@ description_ru: Автоматически строит новых дронов 
 description_zh: [自动重建丢失的无人机]
 isGuiBlinking: if not self.hasFlag(id=3)
 
-iconImage: droneicon.png
+iconImage: ROOT:data/icons/droneicon.png
 #unitShownInUI: drone_${leyteC}
 
 highPriorityQueue: true

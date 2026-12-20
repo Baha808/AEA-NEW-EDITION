@@ -47,7 +47,7 @@ scaleFrom: 0.6
 scaleTo: 1.7
 
 
-image:ROOT:data\images\rail_explosion.png
+image:ROOT:data/images/plasmaRepeater_explosion.png
 total_frames: 14
 animateFrameStart: 0
 animateFrameEnd: 13

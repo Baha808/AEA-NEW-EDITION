@@ -26,7 +26,7 @@ dirSpeedRandom: 0.2
 
 [effect_muzzleFlame]
 priority: high
-image:ROOT:shared/flame.png
+image:ROOT:data/images/flame.png
 total_frames: 5
 animateFrameStart: 0
 animateFrameEnd: 4

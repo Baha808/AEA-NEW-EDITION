@@ -6,7 +6,7 @@
 [effect_trail_adv]
 life: 10
 priority:high
-image: advTrail.png
+image: ROOT:data/images/advTrail.png
 attachedToUnit: false
 drawUnderUnits: false
 alpha:2

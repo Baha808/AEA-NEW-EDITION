@@ -28,7 +28,7 @@ image:ammo.png
 drawSize: ${RockSize}
 lightSize:0
 lightColor:#E5FF00
-image: rockchucker.png
+image: ROOT:data/Oof/rockchucker.png
 explodeEffect: CUSTOM:RockPlode, CUSTOM:ImpactRocksSmall*3, CUSTOM:ImpactRocksMedium*3, CUSTOM:Extorp, CUSTOM:projectileWaterDust, CUSTOM:projectileWaterSplash*4
 
 initialUnguidedSpeedHeight: 0.8
@@ -61,7 +61,7 @@ scaleFrom: 0.3
 scaleTo: 0.5
 [effect_ImpactRocksSmall]
 priority: high
-image:rockchucker.png
+image:ROOT:data/Oof/rockchucker.png
 life: 100
 physics: true
 physicsGravity: 0.8
@@ -80,7 +80,7 @@ scaleTo: 0.2
 createWhenOverLiquid: false
 [effect_ImpactRocksMedium]
 priority: high
-image:rockchucker.png
+image:ROOT:data/Oof/rockchucker.png
 life: 100
 physics: true
 physicsGravity: 0.8
@@ -103,7 +103,7 @@ createWhenOverLand: false
 alsoPlaySound:ROOT:data\soundFx\explosion_Torpedo.ogg
 life: 50
 [effect_projectileWaterDust]
-image:rotorwash.png
+image:ROOT:data/images/rotorwash.png
 createWhenOverLand: false
 life: 90
 fadeOut: true
@@ -124,7 +124,7 @@ xSpeedAbsoluteRandom:0.1
 ySpeedAbsoluteRandom:0.1
 [effect_projectileWaterSplash]
 
-image:sub_bubbles.png
+image:ROOT:data/images/sub_bubbles.png
 createWhenOverLand: false
 life: 120
 fadeOut: true

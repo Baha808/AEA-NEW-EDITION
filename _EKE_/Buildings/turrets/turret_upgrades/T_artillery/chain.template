@@ -16,7 +16,7 @@ ignoreInUnitCapCalculation: true
 
 tags: spawn
 [graphics]
-image: invisible.png
+image: ROOT:_AEA_/Experimentals/ZEUS/invisible.png
 image_wreak: NONE
 showEnergyBar: false
 [attack]

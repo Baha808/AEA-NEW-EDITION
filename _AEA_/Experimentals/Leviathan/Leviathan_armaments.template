@@ -77,7 +77,7 @@ lightColor: #FF3695ff
 lightSize: 0.95
 
 buildingDamageMultiplier: 1.35
-image: railgun_projectile.png
+image: ROOT:data/images/railgun_projectile.png
 
 hitSound: true
 

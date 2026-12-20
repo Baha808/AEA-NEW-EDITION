@@ -160,7 +160,7 @@ lightSize: 0
 [arm_5]
 x: -10
 y: 17
-image_end:radar.png
+image_end:ROOT:data/attachments/mudule/radar.png
 image_end_teamColors: true
 drawOverBody: true
 spinRate: 1

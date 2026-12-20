@@ -51,7 +51,7 @@ scaleTo: 0.25
 life: 10
 lifeRandom: 5
 alwayStartDirAtZero: true
-image: ROOT:shared/flareRed.png
+image: ROOT:data/images/flareRed.png
 scaleFrom: 0.25
 scaleTo: 0.25
 
@@ -59,7 +59,7 @@ scaleTo: 0.25
 life: 10
 lifeRandom: 5
 alwayStartDirAtZero: true
-image: ROOT:shared/flareRed.png
+image: ROOT:data/images/flareRed.png
 scaleFrom: 0.25
 scaleTo: 0.25
 showInFog: true

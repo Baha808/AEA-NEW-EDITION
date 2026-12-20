@@ -338,7 +338,7 @@ x:0
 y:-2
 hidden: if not self.hasFlag(id=30)
 @copyFromSection: arm_1
-image_end:drone_thruster.png
+image_end:ROOT:_BGC_/Mechs/T2_Mech/Light_Fighter/drone_thruster.png
 [arm_8]
 x:0
 y:0
@@ -363,9 +363,9 @@ drawOverBody: true
 #========================================================oooo
 [graphics]
 total_frames: 1
-image:        drone_mainA.png
+image:        ROOT:_BGC_/Mechs/T5_Mech/Shokaku/drone_mainA.png
 image_wreak:  drone_dead.png
-image_turret: smallGunII.png
+image_turret: ROOT:_BGC_/Mechs/T5_Mech/Shokaku/smallGunII.png
 icon_zoomed_out: ROOT:data\Icon_Units\unit_icon_drone.png
 scaleTurretImagesTo: 4
 imageScale: 0.75
@@ -920,7 +920,7 @@ areaDamage: ${AArocket/2}
 areaRadius: 40
 life: 0
 speed: 4
-image: AA_Rocket.png
+image: ROOT:_BGC_/Mechs/T2_Mech/AA_rocket_mech/AA_Rocket.png
 drawSize: 1.2
 #turnSpeed: 0.05
 turnSpeed: 0.4

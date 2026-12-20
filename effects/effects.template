@@ -288,7 +288,7 @@ hSpeed:0.1
 life:7
 lifeRandom: 5
 alwayStartDirAtZero: true
-image:ROOT:effects/flareRed.png 
+image:ROOT:data/images/flareRed.png 
 scaleFrom: 0.1
 scaleTo: 0.1
 alpha:1
@@ -432,7 +432,7 @@ atmospheric: true
 [effect_shockwave]
 
 priority:high
-image:ROOT:effects/shockwave.png 
+image:ROOT:shared/shockwave.png 
 total_frames:1
 life: 100
 fadeOut: true
@@ -789,7 +789,7 @@ atmospheric: true
 [effect_shockwave]
 
 priority:high
-image:ROOT:effects/shockwave.png 
+image:ROOT:shared/shockwave.png 
 total_frames:1
 life: 100
 fadeOut: true
@@ -907,7 +907,7 @@ color:#602f14
 [effect_shockwaveWater]
 
 priority:high
-image:ROOT:effects/shockwave.png 
+image:ROOT:shared/shockwave.png 
 total_frames:1
 life:70
 fadeOut: true

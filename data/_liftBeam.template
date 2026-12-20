@@ -1,0 +1,224 @@
+#_liftBeam
+#ROOT:data\_liftBeam.template
+#=====================================================================
+# Lift Beam + Drop Beam for hovering air transports (S-2D, Brutus)
+# Add to [core] copyFrom:  ROOT:data\_liftBeam.template
+# Requirements for the unit using it:
+#   - maxTransportingUnits set, movementType AIR (never needs to land)
+#   - add tag s2dNoPick to [core]tags so the beam never picks the ship
+# Helpers used: S-2D_beam (pickup) and S-2D_dropper (drop),
+#   located in _AEA_/Air/S-2D/
+#=====================================================================
+[core]
+@global s2d_pickRange: 200
+@memory pickTarget:unit
+@memory pickSpot:unit
+@memory dropSpot:unit
+@memory dropCargo:unit
+
+#=====================================================================
+# LIFT BEAM
+#=====================================================================
+# Player clicks the button, then clicks on/near the unit to lift.
+[action_s2dPickup]
+text: Lift Beam
+text_ru: Подъёмный луч
+description: Pick up a friendly ground unit within ${s2d_pickRange} range without landing.\n- Click on (or near) the unit.\n- If it is further away, the transport flies into range first.
+description_ru: Подбирает союзный наземный юнит в радиусе ${s2d_pickRange}, не приземляясь.\n- Нажмите на юнит (или рядом с ним).\n- Если он дальше, транспорт сначала подлетит.
+displayType: action
+pos: 4
+buildSpeed: 0s
+highPriorityQueue: true
+allowMultipleInQueue: false
+ai_isDisabled: true
+fireTurretXAtGround: s2dBeam
+fireTurretXAtGround_withProjectile: s2dPing
+setUnitMemory: pickSpot=createMarker(x=thisActionTarget.x, y=thisActionTarget.y, teamId=self.teamId)
+temporarilyRemoveTags: s2dApproach
+alsoQueueAction: s2dFind, s2dFindFallback, s2dPickTry, s2dPickApproach
+isLocked: if self.transportingCount() >= ${core.maxTransportingUnits}
+isLockedMessage: Cargo bay is full
+isLockedMessage_ru: Грузовой отсек заполнен
+
+# In range -> fire the beam (spawn the helper on top of the ship)
+# Find the unit under the click (marker carries our team so relation='own' works)
+[hiddenAction_s2dFind]
+buildSpeed: 0s
+setUnitMemory: pickTarget=memory.pickSpot.nearestUnit(withinRange=45, relation='own', withoutTag='s2dNoPick')
+
+# Fallback: search any team, the team is checked in s2dPickTry
+[hiddenAction_s2dFindFallback]
+buildSpeed: 0s
+requireConditional: if memory.pickTarget == nullUnit
+setUnitMemory: pickTarget=memory.pickSpot.nearestUnit(withinRange=45, withoutTag='s2dNoPick')
+
+[hiddenAction_s2dPickTry]
+buildSpeed: 0s
+requireConditional: if memory.pickTarget != nullUnit and memory.pickTarget != self and memory.pickTarget.teamId == self.teamId and memory.pickTarget.hp > 0 and not memory.pickTarget.hasParent and not memory.pickTarget.isFlying() and not memory.pickTarget.tags(includes='s2dBeam') and self.transportingCount() < ${core.maxTransportingUnits} and distanceBetween(self, memory.pickTarget) <= ${s2d_pickRange}
+spawnUnits: S-2D_beam(spawnSource=self)
+spawnEffects: CUSTOM:s2dBeamFlash
+temporarilyRemoveTags: s2dApproach
+addActionCooldownTime: 2s
+addActionCooldownApplyToActions: s2dPickup
+
+# Out of range -> fly towards the target, then fire when in range
+[hiddenAction_s2dPickApproach]
+buildSpeed: 0s
+requireConditional: if memory.pickTarget != nullUnit and memory.pickTarget != self and memory.pickTarget.teamId == self.teamId and memory.pickTarget.hp > 0 and not memory.pickTarget.hasParent and not memory.pickTarget.isFlying() and not memory.pickTarget.tags(includes='s2dBeam') and self.transportingCount() < ${core.maxTransportingUnits} and distanceBetween(self, memory.pickTarget) > ${s2d_pickRange}
+addWaypoint_type: move
+addWaypoint_prepend: true
+addWaypoint_target_fromReference: memory.pickTarget
+addWaypoint_maxTime: 10s
+temporarilyAddTags: s2dApproach
+
+[hiddenAction_s2dInRange]
+autoTrigger: if self.tags(includes='s2dApproach') and memory.pickTarget != nullUnit and distanceBetween(self, memory.pickTarget) <= ${s2d_pickRange}-15
+autoTriggerCheckRate: every4Frames
+temporarilyRemoveTags: s2dApproach
+clearActiveWaypoint: true
+alsoQueueAction: s2dPickTry
+
+# Give up the approach if the target is gone/loaded or the move order ended
+[hiddenAction_s2dApproachCancel]
+autoTrigger: if self.tags(includes='s2dApproach') and (memory.pickTarget == nullUnit or memory.pickTarget.hp <= 0 or memory.pickTarget.hasParent or not self.hasActiveWaypoint())
+autoTriggerCheckRate: every8Frames
+temporarilyRemoveTags: s2dApproach
+
+# Player gave a new order -> cancel the pending pickup / drop
+[hiddenAction_s2dApproachCancelOrder]
+autoTriggerOnEvent: newWaypointGivenByPlayer
+temporarilyRemoveTags: s2dApproach, s2dDropApproach
+
+# Helper dropped the unit right under us -> load it (works while hovering)
+[hiddenAction_s2dCargoReady]
+autoTriggerOnEvent: newMessage(withTag='s2dCargoReady')
+addWaypoint_type: loadUp
+addWaypoint_prepend: true
+addWaypoint_target_fromReference: memory.pickTarget
+addWaypoint_maxTime: 3s
+
+[hiddenAction_s2dLoadedFx]
+autoTriggerOnEvent: transportingNewUnit
+spawnEffects: CUSTOM:s2dBeamFlash
+
+#=====================================================================
+# DROP BEAM
+#=====================================================================
+# Player clicks the button, then clicks a land spot. One unit per click
+# (first slot). Works like Lift Beam in reverse:
+#   S-2D unloads slot 1 under itself -> helper (S-2D_dropper) grabs it
+#   -> teleports to the clicked spot -> unloads it there.
+[action_s2dDrop]
+text: Drop Beam
+text_ru: Луч высадки
+description: Unload one unit at the target spot within ${s2d_pickRange} range without landing.\n- Drops the unit in the first slot.\n- If the spot is further away, the transport flies into range first.
+description_ru: Высаживает один юнит в выбранной точке в радиусе ${s2d_pickRange}, не приземляясь.\n- Высаживает юнит из первого слота.\n- Если точка дальше, транспорт сначала подлетит.
+displayType: action
+pos: 4.1
+buildSpeed: 0s
+highPriorityQueue: true
+allowMultipleInQueue: false
+ai_isDisabled: true
+fireTurretXAtGround: s2dBeam
+fireTurretXAtGround_withProjectile: s2dPing
+fireTurretXAtGround_onlyOverPassableTileOf: LAND
+setUnitMemory: dropSpot=createMarker(x=thisActionTarget.x, y=thisActionTarget.y, teamId=self.teamId)
+temporarilyRemoveTags: s2dDropApproach
+alsoQueueAction: s2dDropTry, s2dDropApproach
+isLocked: if self.transportingCount() < 1
+isLockedMessage: Cargo bay is empty
+isLockedMessage_ru: Грузовой отсек пуст
+isLockedAlt: if self.tags(includes='s2dDropping')
+isLockedAltMessage: Drop in progress
+
+# In range -> unload slot 1 under the ship and mark that it's a beam drop
+[hiddenAction_s2dDropTry]
+buildSpeed: 0s
+requireConditional: if self.transportingCount() >= 1 and not self.tags(includes='s2dDropping') and distanceBetween(self, memory.dropSpot) <= ${s2d_pickRange}
+temporarilyAddTags: s2dDropping
+temporarilyRemoveTags: s2dDropApproach
+resetCustomTimer: true
+alsoQueueAction: s2dDropUnload
+addActionCooldownTime: 1s
+addActionCooldownApplyToActions: s2dDrop
+
+[hiddenAction_s2dDropUnload]
+buildSpeed: 0s
+forceUnloadTransportNow: true
+forceUnloadTransportNow_onlyOnSlot: 0
+
+# Out of range -> fly towards the spot first
+[hiddenAction_s2dDropApproach]
+buildSpeed: 0s
+requireConditional: if self.transportingCount() >= 1 and distanceBetween(self, memory.dropSpot) > ${s2d_pickRange}
+addWaypoint_type: move
+addWaypoint_prepend: true
+addWaypoint_target_fromReference: memory.dropSpot
+addWaypoint_maxTime: 10s
+temporarilyAddTags: s2dDropApproach
+
+[hiddenAction_s2dDropInRange]
+autoTrigger: if self.tags(includes='s2dDropApproach') and distanceBetween(self, memory.dropSpot) <= ${s2d_pickRange}-15
+autoTriggerCheckRate: every4Frames
+temporarilyRemoveTags: s2dDropApproach
+clearActiveWaypoint: true
+alsoQueueAction: s2dDropTry
+
+[hiddenAction_s2dDropApproachCancel]
+autoTrigger: if self.tags(includes='s2dDropApproach') and (self.transportingCount() < 1 or not self.hasActiveWaypoint())
+autoTriggerCheckRate: every8Frames
+temporarilyRemoveTags: s2dDropApproach
+
+# The unit just left the ship: if it was a beam drop, hand it to the dropper
+[hiddenAction_s2dDropHandOff]
+autoTriggerOnEvent: transportUnloadedOrRemovedUnit
+requireConditional: if self.tags(includes='s2dDropping')
+setUnitMemory: dropCargo=eventSource
+temporarilyRemoveTags: s2dDropping
+alsoQueueAction: s2dDropSpawn
+
+[hiddenAction_s2dDropSpawn]
+buildSpeed: 0s
+spawnUnits: S-2D_dropper(spawnSource=self)
+spawnEffects: CUSTOM:s2dBeamFlash
+
+# Safety: never stay stuck in "dropping" state
+[hiddenAction_s2dDropReset]
+autoTrigger: if self.tags(includes='s2dDropping') and self.customTimer(laterThanSeconds=1)
+autoTriggerCheckRate: every8Frames
+temporarilyRemoveTags: s2dDropping
+
+#---------------------- beam effects
+[effect_s2dBeamFlash]
+priority: high
+image: SHARED:light_50.png
+life: 25
+fadeOut: true
+attachedToUnit: true
+color: #6FCBFF
+scaleFrom: 1.5
+scaleTo: 0.4
+alpha: 0.9
+drawUnderUnits: false
+
+
+# Dummy turret used only to get a click target for the Lift Beam
+[turret_s2dBeam]
+x: 0
+y: 0
+canShoot: true
+canAttackCondition: false
+size: 1
+invisible: true
+shoot_flame: NONE
+idleDir: 0
+turnSpeed: 50
+projectile: s2dPing
+
+[projectile_s2dPing]
+life: 1
+speed: 0
+directDamage: 0
+explodeEffect: NONE
+invisible: true
+

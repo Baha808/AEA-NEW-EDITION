@@ -27,7 +27,7 @@ ySpeedRelativeRandom: 2
 hSpeed: 0.2
 dirSpeedRandom: 1
 fadeInTime: 10
-image: ROOT:data\images\nanoSparksYellow.png
+image: ROOT:shared/nanoSparksYellow.png
 scaleFrom: 0.5
 scaleTo: 1
 #color: #BFFF00
@@ -96,7 +96,7 @@ delayedStartTimer: 20
 fadeInTime: 40
 fadeOut: true
 attachedToUnit: false
-image: ROOT:data\images\nanoLights.png
+image: ROOT:shared/nanoLights.png
 drawUnderUnits: true
 alpha:3
 

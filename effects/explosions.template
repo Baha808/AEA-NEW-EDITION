@@ -121,7 +121,7 @@ xSpeedRelativeRandom: 0.5
 
 [effect_explosionShockwaveRocket]
 priority:low
-image:ROOT:shared/shockwave_large.png
+image:ROOT:data/images/shockwave_large.png
 life: 30
 fadeOut: true
 attachedToUnit: true
@@ -150,7 +150,7 @@ fadeOut: true
 attachedToUnit: false
 scaleFrom: 1.2
 scaleTo: 2.1
-image:ROOT:shared/explode_big.png
+image:ROOT:data/images/explode_big.png
 total_frames: 14
 animateFrameStart: 0
 animateFrameEnd: 13
@@ -178,7 +178,7 @@ fadeOut: true
 attachedToUnit: false
 scaleFrom: 1.1
 scaleTo: 1.2
-image:ROOT:shared/explode_big.png
+image:ROOT:data/images/explode_big.png
 total_frames: 14
 animateFrameStart: 0
 animateFrameEnd: 13
@@ -210,7 +210,7 @@ fadeOut: true
 attachedToUnit: false
 scaleFrom: 1.2
 scaleTo: 2.1
-image:ROOT:shared/explode_big.png
+image:ROOT:data/images/explode_big.png
 total_frames: 14
 animateFrameStart: 0
 animateFrameEnd: 13
@@ -241,7 +241,7 @@ fadeOut: true
 attachedToUnit: false
 scaleFrom: 1.1
 scaleTo: 1.2
-image:ROOT:shared/explode_big.png
+image:ROOT:data/images/explode_big.png
 total_frames: 14
 animateFrameStart: 0
 animateFrameEnd: 13
@@ -272,7 +272,7 @@ fadeOut: true
 attachedToUnit: false
 scaleFrom: 1.2
 scaleTo: 1.8
-image:ROOT:shared/explode_big.png
+image:ROOT:data/images/explode_big.png
 total_frames: 14
 animateFrameStart: 0
 animateFrameEnd: 13
@@ -332,7 +332,7 @@ dirSpeedRandom: 30
 
 [effect_explosionShockwavePower]
 priority:low
-image:ROOT:shared/shockwave_large.png
+image:ROOT:data/images/shockwave_large.png
 life: 30
 fadeOut: true
 attachedToUnit: true
@@ -355,7 +355,7 @@ drawUnderUnits: true
 
 [effect_explosionShockwave]
 priority:low
-image:ROOT:shared/shockwave_large.png
+image:ROOT:data/images/shockwave_large.png
 life: 30
 fadeOut: true
 attachedToUnit: true
