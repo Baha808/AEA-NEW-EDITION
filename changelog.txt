@@ -1,8 +1,11 @@
 1.6.2
 # - all factions
-- all income was multiplied by 1.5x
+- all income was multiplied by 1.5x, start is now with 10000$
 - during faction picking, i have added ready indicator
+- Nukes removed
+
 # - AEA
+- Sniper price from 1000 to 750
 
 # - BGC
 - Modular Mech regeneration from 0.035 to 0.025
@@ -12,4 +15,4 @@
 
 # - EKE
 - EKE CC scan cost from 2 to 15, no longers starts with -5 power
-# [AEA NEW EDITION](<https://github.com/Baha808/AEA-NEW-EDITION/releases/download/1.6.1/AEA-NEW-EDITION-v1.6.1.rwmod>)
+# [AEA NEW EDITION](<https://github.com/Baha808/AEA-NEW-EDITION/releases/download/1.6.2/AEA-NEW-EDITION-v1.6.2.rwmod>)
